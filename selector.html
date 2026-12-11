@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Your Gym Website Style — Colors, Fonts &amp; Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,600&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #09090d;
+      --surface: #121219;
+      --surface-2: #191923;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-active: #d4af37;
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --accent: #d4af37;
+      --accent-text: #09090d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 12, 18, 0.9);
+      backdrop-filter: blur(14px);
+      padding: 0.9rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .topbar h1 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .topbar p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.35rem;
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .step-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .group-title {
+      font-family: "Syne", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .input-box,
+    .textarea-box {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.72rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-box:focus,
+    .textarea-box:focus {
+      border-color: var(--accent);
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .option-card {
+      text-align: left;
+      width: 100%;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s, background 0.2s;
+      font-family: inherit;
+    }
+
+    .option-card:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .palette-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .palette-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .option-desc {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .font-sample-kinetic {
+      font-family: "Syne", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .font-sample-kinetic em {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .font-sample-brutal {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.32rem;
+      letter-spacing: 0.05em;
+    }
+
+    .font-sample-editorial {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .font-sample-editorial em {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .anim-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .anim-demo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .anim-demo-dot.pulse {
+      animation: demoPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes demoPulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.45); opacity: 1; }
+    }
+
+    .summary-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .summary-box strong {
+      color: var(--text);
+    }
+
+    .btn-stack {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: #052211;
+    }
+
+    .btn-copy {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-copy:hover {
+      border-color: var(--accent);
+    }
+
+    /* Right Column: Live Website Preview */
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      position: sticky;
+      top: 4.8rem;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .open-full {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .iframe-stage {
+      background: #050507;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      height: calc(100vh - 10.5rem);
+      min-height: 560px;
+    }
+
+    .iframe-stage.mobile-mode {
+      padding: 1rem;
+    }
+
+    #live-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #09090b;
+      transition: width 0.25s ease;
+    }
+
+    .iframe-stage.mobile-mode #live-frame {
+      width: 390px;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .preview-shell {
+        position: static;
+      }
+      .iframe-stage {
+        height: 640px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Customize Your Gym Website Style</h1>
+        <p>Pick your favorite colors, typography, and animation style — watch the live preview update instantly.</p>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--muted);" id="agency-label"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-label="Style options">
+      <div>
+        <span class="step-label">Your Gym</span>
+        <label for="client-gym-name" class="group-title" style="display:block;">Gym Name</label>
+        <input id="client-gym-name" class="input-box" type="text" placeholder="Enter your gym name" />
+      </div>
+
+      <div>
+        <span class="step-label">Step 1 of 3</span>
+        <h2 class="group-title">Choose Your 3-Color Palette</h2>
+        <div id="palette-options" class="option-grid"></div>
+      </div>
+
+      <div>
+        <span class="step-label">Step 2 of 3</span>
+        <h2 class="group-title">Choose Your Font Style</h2>
+        <div id="font-options" class="option-grid"></div>
+      </div>
+
+      <div>
+        <span class="step-label">Step 3 of 3</span>
+        <h2 class="group-title">Choose Animation Feel</h2>
+        <div id="anim-options" class="option-grid"></div>
+      </div>
+
+      <div>
+        <span class="step-label">Optional</span>
+        <label for="client-notes" class="group-title" style="display:block;">Any Extra Requests?</label>
+        <textarea id="client-notes" class="textarea-box" rows="2" placeholder="e.g., Monthly fee ₹1,500, open Sundays 7 AM–1 PM..."></textarea>
+      </div>
+
+      <div id="selection-summary" class="summary-box"></div>
+
+      <div class="btn-stack">
+        <a id="send-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+          Send My Style Choices on WhatsApp →
+        </a>
+        <button id="copy-choices-btn" type="button" class="btn btn-copy">
+          Copy Summary to Send in DM
+        </button>
+      </div>
+    </section>
+
+    <section class="preview-shell" aria-label="Live website preview">
+      <div class="preview-toolbar">
+        <div class="preview-tabs">
+          <button id="view-desktop" type="button" class="tab-btn active">Desktop View</button>
+          <button id="view-mobile" type="button" class="tab-btn">Mobile View</button>
+        </div>
+        <a id="open-fullscreen-link" href="index.html" target="_blank" rel="noopener noreferrer" class="open-full">
+          Open Fullscreen Preview ↗
+        </a>
+      </div>
+      <div id="iframe-stage" class="iframe-stage">
+        <iframe id="live-frame" title="Live Gym Website Preview"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="gyms-data.js"></script>
+  <script src="selector.js"></script>
+</body>
+</html>
